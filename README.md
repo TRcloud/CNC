@@ -1,17 +1,13 @@
-<div align="center">
+<p align="center">
+  <img src="./ekran/readme-banner.svg" alt="CNC Rehberi: Arduino Uno, CNC Shield v3.0 ve GRBL v1.1h" width="100%">
+</p>
 
-# CNC Rehberi
-
-### Arduino Uno · CNC Shield v3.0 · GRBL v1.1h
-
-Motorlu CNC kurulumu, güvenli ilk çalıştırma ve kalibrasyon için Türkçe teknik rehber.
-
-![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)
-![Astro](https://img.shields.io/badge/Astro-7.4.14-BC52EE?logo=astro&logoColor=white)
-![Starlight](https://img.shields.io/badge/Starlight-0.43.2-6E56CF)
-![GRBL](https://img.shields.io/badge/GRBL-v1.1h-FF6B35)
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 22+">
+  <img src="https://img.shields.io/badge/Astro-7.4.14-BC52EE?logo=astro&logoColor=white" alt="Astro 7.4.14">
+  <img src="https://img.shields.io/badge/Starlight-0.43.2-6E56CF" alt="Starlight 0.43.2">
+  <img src="https://img.shields.io/badge/GRBL-v1.1h-FF6B35" alt="GRBL v1.1h">
+</p>
 
 ## ✨ Öne çıkanlar
 
@@ -25,16 +21,16 @@ Motorlu CNC kurulumu, güvenli ilk çalıştırma ve kalibrasyon için Türkçe 
 >
 > **Bölüm notu:** 23 numaralı bölüm (lazer modülü) bu sürümde yoktur. Bölüm numaraları kaynak rehberle uyumlu kalsın diye atlanmıştır.
 
-<details>
-<summary>📸 Ekran görüntülerini göster</summary>
+## 📸 Arayüz önizlemesi
 
-<p align="center"><strong>🖥️ Masaüstü</strong></p>
-<p align="center"><img src="./ekran/1920-light.png" alt="CNC Rehberi masaüstü görünümü" width="900"></p>
+<p align="center"><img src="./ekran/readme-preview.png" alt="CNC Rehberi masaüstü arayüzü" width="900"></p>
 
-<p align="center"><strong>📱 Mobil</strong></p>
-<p align="center"><img src="./ekran/390-light.png" alt="CNC Rehberi mobil görünümü" width="320"></p>
-
-</details>
+<p align="center">
+  <a href="./ekran/1920-light.png">Masaüstü · açık tema</a> ·
+  <a href="./ekran/1920-dark.png">Masaüstü · koyu tema</a> ·
+  <a href="./ekran/390-light.png">Mobil · açık tema</a> ·
+  <a href="./ekran/390-dark.png">Mobil · koyu tema</a>
+</p>
 
 ## 🚀 Hızlı başlangıç
 
