@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11161B"/>
+      <stop offset="1" stop-color="#202A2D"/>
+    </linearGradient>
+    <linearGradient id="board" x1="750" y1="40" x2="1140" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#263437"/>
+      <stop offset="1" stop-color="#192326"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#D8E6F9" stroke-opacity=".07"/>
+    </pattern>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(300 0 0 220 940 170)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B8174" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#0B8174" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1200v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v360H0z"/>
+  <path fill="url(#glow)" d="M0 0h1200v360H0z"/>
+  <path fill="#FFB224" d="M0 0h12v360H0z"/>
+  <path d="M64 68h42" stroke="#FFB224" stroke-width="3"/>
+  <text x="120" y="75" fill="#FFC85B" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">TÜRKÇE TEKNİK REHBER</text>
+  <text x="62" y="160" fill="#FAF9F6" font-family="Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-2">CNC REHBERİ</text>
+  <text x="66" y="207" fill="#E4E1D9" font-family="Arial,sans-serif" font-size="22">Arduino Uno · CNC Shield v3.0 · GRBL v1.1h</text>
+  <path d="M66 238h520" stroke="#ABA597" stroke-opacity=".45"/>
+  <circle cx="74" cy="277" r="5" fill="#FFB224"/>
+  <text x="92" y="283" fill="#FAF9F6" font-family="Arial,sans-serif" font-size="15" font-weight="600">KUR</text>
+  <path d="M139 277h38" stroke="#6E767C" stroke-width="2"/>
+  <circle cx="191" cy="277" r="5" fill="#0B8174"/>
+  <text x="209" y="283" fill="#FAF9F6" font-family="Arial,sans-serif" font-size="15" font-weight="600">GÜVENLE TEST ET</text>
+  <path d="M354 277h38" stroke="#6E767C" stroke-width="2"/>
+  <circle cx="406" cy="277" r="5" fill="#6A4FC9"/>
+  <text x="424" y="283" fill="#FAF9F6" font-family="Arial,sans-serif" font-size="15" font-weight="600">KALİBRE ET</text>
+
+  <g transform="translate(704 44)">
+    <rect x="0" y="0" width="438" height="272" rx="18" fill="url(#board)" stroke="#0B8174" stroke-opacity=".8" stroke-width="2"/>
+    <text x="22" y="29" fill="#71D6C8" font-family="monospace" font-size="12" letter-spacing="2">CNC SHIELD / CONTROL</text>
+    <rect x="22" y="47" width="128" height="184" rx="8" fill="#151B1F" stroke="#ABA597" stroke-opacity=".7"/>
+    <text x="46" y="104" fill="#FAF9F6" font-family="Arial,sans-serif" font-size="20" font-weight="700">ARDUINO</text>
+    <text x="62" y="133" fill="#FFB224" font-family="monospace" font-size="18" font-weight="700">UNO</text>
+    <path d="M42 159h88M42 172h64M42 185h76" stroke="#0B8174" stroke-width="3" stroke-linecap="round"/>
+    <path d="M150 80h28m-28 48h28m-28 48h28m-28 48h28" stroke="#FFB224" stroke-width="2"/>
+    <rect x="178" y="55" width="70" height="54" rx="7" fill="#151B1F" stroke="#FFB224"/>
+    <rect x="263" y="55" width="70" height="54" rx="7" fill="#151B1F" stroke="#0B8174"/>
+    <rect x="178" y="126" width="70" height="54" rx="7" fill="#151B1F" stroke="#0B8174"/>
+    <rect x="263" y="126" width="70" height="54" rx="7" fill="#151B1F" stroke="#FFB224"/>
+    <text x="205" y="89" fill="#FAF9F6" font-family="monospace" font-size="20" font-weight="700">X</text>
+    <text x="290" y="89" fill="#FAF9F6" font-family="monospace" font-size="20" font-weight="700">Y</text>
+    <text x="205" y="160" fill="#FAF9F6" font-family="monospace" font-size="20" font-weight="700">Z</text>
+    <text x="290" y="160" fill="#FAF9F6" font-family="monospace" font-size="20" font-weight="700">A</text>
+    <path d="M333 82h34m-34 71h34m-155 27v25m85-25v25" stroke="#71D6C8" stroke-width="2"/>
+    <circle cx="391" cy="82" r="20" stroke="#FAF9F6" stroke-opacity=".8" stroke-width="2"/>
+    <circle cx="391" cy="153" r="20" stroke="#FAF9F6" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M383 74v16m8-16v16m8-16v16m-16 55v16m8-16v16m8-16v16" stroke="#FFB224" stroke-width="2"/>
+    <text x="366" y="224" fill="#ABA597" font-family="monospace" font-size="10">STEP / DIR</text>
+    <path d="M22 248h394" stroke="#ABA597" stroke-opacity=".3"/>
+    <text x="22" y="263" fill="#AEB8BA" font-family="monospace" font-size="10" letter-spacing="1">BUILD · VERIFY · CALIBRATE</text>
+  </g>
+</svg>
