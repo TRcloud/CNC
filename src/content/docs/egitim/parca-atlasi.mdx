@@ -1,0 +1,26 @@
+---
+title: Parça atlası ve doküman merkezi
+description: Bir öğrenci CNC makinesinin elektronik ve mekanik parçalarını tanı, çizimlere ve üretici belgelerine ulaş.
+---
+
+import ComponentAtlas from '../../../components/ComponentAtlas.astro';
+
+<ComponentAtlas />
+
+## Çizimler ve kaynak belgeler
+
+| Belge | Kullanım |
+| --- | --- |
+| [Shield pin haritası](/bolumler/04-cnc-shield-pinout-lojik-yapi/) | Mevcut rehberde sinyal ve pin görevleri |
+| [Motor bağlantı şeması](/baslangic/parcalar-motor/#schematic) | Motor, sürücü modülü ve besleme hatlarını izle. |
+| [Arduino UNO R3 belgeleri](https://docs.arduino.cc/hardware/uno-rev3/) | Üreticinin pin haritası, şeması ve CAD dosyaları |
+| [Allegro A4988 veri föyü](https://www.allegromicro.com/~/media/files/datasheets/a4988-datasheet.pdf) | Sürücü pinleri, çalışma sınırları ve akım bağıntısı |
+| [TI DRV8825 veri föyü](https://www.ti.com/lit/ds/symlink/drv8825.pdf) | Akım algılama ve referans gerilimi. |
+| [Analog Devices TMC2100 veri föyü](https://www.analog.com/media/en/technical-documentation/data-sheets/tmc2100_datasheet_rev1.13.pdf) | Akım referansı ve modül tasarımına ilişkin bilgiler. |
+| [Grbl 1.1 yapılandırması](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration) | Eksen ayarlarının anlamı, birimleri ve kalibrasyon |
+| [İlk çalıştırma](/bolumler/06-motorsuz-guvenlik-test/) | Kurulumdan önceki kontrol adımları. |
+| [Atölye güvenliği](/bolumler/25-ek-guvenlik-atolye-notlari/) | Atölye güvenliği ve çalışma kontrolleri. |
+
+## Proje defterinde ne saklamalı?
+
+Kartın revizyonunu ve üzerindeki işaretleri fotoğraflayıp [günlüğe](/atolye/#/gunluk?yeni=1) ekle. Kullandığın üretici belgesinin bağlantısını ve sürümünü not et. Sonra hedef ve ölçülen değeri [test kaydında](/atolye/#/testler), değişen Grbl ayarlarını [revizyonlarda](/atolye/#/revizyonlar) tut. Aynı parçayı yeniden ölçtüğünde değişikliğin etkisini takip edebilirsin.

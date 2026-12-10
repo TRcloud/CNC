@@ -1,0 +1,160 @@
+<section class="education-preview" data-gcode-preview aria-labelledby="preview-title">
+  <h2 id="preview-title">Takım yolu önizlemesi</h2>
+  <p>Takım ucu başlangıçta (0, 0, 0) noktasındadır. Kesik çizgi G0, düz çizgi G1 hareketini gösterir. Oynatma adımları eşit aralıklıdır ve işleme süresini temsil etmez.</p>
+  <div class="education-preview-grid">
+    <div>
+      <label for="preview-example">Açıklamalı örnek</label>
+      <select id="preview-example">
+        <option value="axes">X, Y ve Z eksenleri</option>
+        <option value="absolute">Mutlak konumla dikdörtgen</option>
+        <option value="relative">Artımlı konumla dikdörtgen</option>
+      </select>
+      <label for="preview-code">G kodu</label>
+      <textarea id="preview-code" rows="11" spellcheck="false" maxlength="100000"></textarea>
+      <button class="guide-button" type="button" data-preview-run>Önizlemeyi oluştur</button>
+    </div>
+    <div>
+      <svg viewBox="0 0 560 320" role="img" aria-label="İzometrik takım yolu">
+        <g class="education-axis" aria-hidden="true">
+          <path d="M52 274l42 12m-42-12-36 12m36-12v-45" />
+          <text x="98" y="291">X</text><text x="7" y="302">Y</text><text x="48" y="220">Z</text>
+        </g>
+        <g data-preview-path></g>
+        <circle data-preview-tip r="6" />
+      </svg>
+      <label for="preview-step">Hareket adımı</label>
+      <input id="preview-step" type="range" min="0" max="0" value="0" />
+      <div class="education-playback">
+        <button class="guide-button" type="button" data-preview-play>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z" /><path d="M9 5v14M15 5v14" /></svg>
+          <span>Oynat</span>
+        </button>
+        <button class="guide-button" type="button" data-preview-reset>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4 10a8 8 0 1 1 0 5" /></svg>
+          <span>Başa dön</span>
+        </button>
+      </div>
+      <output data-preview-position></output>
+      <p class="education-step-detail" data-preview-detail></p>
+    </div>
+  </div>
+  <p data-preview-status role="status"></p>
+</section>
+
+<script>
+  import { previewGcode } from '../scripts/gcode-preview.js';
+
+  const examples = {
+    axes: 'G21 G90 (mm ve mutlak konum)\nG0 X20 (X ekseni)\nG0 Y20 (Y ekseni)\nG0 Z20 (Z ekseni)\nG0 X0 Y0 Z0 (Baslangica don)\nM2',
+    absolute: 'G21 G90 (mm ve mutlak konum)\nG0 Z5 (Gosterim yuksekligi)\nG1 X40 F200\nG1 Y20\nG1 X0\nG1 Y0 (Baslangica don)\nM2',
+    relative: 'G21 G91 (mm ve artimli konum)\nG0 Z5\nG1 X40 F200\nG1 Y20\nG1 X-40\nG1 Y-20 (Onceki konuma gore)\nM2',
+  };
+  const root = document.querySelector('[data-gcode-preview]');
+  if (root) {
+    const example = root.querySelector<HTMLSelectElement>('select')!;
+    const code = root.querySelector<HTMLTextAreaElement>('textarea')!;
+    const step = root.querySelector<HTMLInputElement>('input[type=range]')!;
+    const play = root.querySelector<HTMLButtonElement>('[data-preview-play]')!;
+    const playLabel = play.querySelector('span')!;
+    const reset = root.querySelector<HTMLButtonElement>('[data-preview-reset]')!;
+    const layer = root.querySelector('[data-preview-path]')!;
+    const tip = root.querySelector('[data-preview-tip]')!;
+    const position = root.querySelector('[data-preview-position]')!;
+    const detail = root.querySelector('[data-preview-detail]')!;
+    const status = root.querySelector('[data-preview-status]')!;
+    const format = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 3 });
+    const signed = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 3, signDisplay: 'exceptZero' });
+    let moves: ReturnType<typeof previewGcode> = [];
+    let projected: number[][] = [];
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let visible = 0;
+    const origin = [0, 0, 0];
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = undefined;
+      playLabel.textContent = 'Oynat';
+      root.classList.remove('is-playing');
+    };
+    const showStep = (next: number) => {
+      layer.children[visible - 1]?.classList.remove('is-current');
+      if (next > visible) for (let i = visible; i < next; i++) layer.children[i].removeAttribute('visibility');
+      if (next < visible) for (let i = next; i < visible; i++) layer.children[i].setAttribute('visibility', 'hidden');
+      visible = next;
+      step.value = String(next);
+      const move = moves[next - 1];
+      layer.children[next - 1]?.classList.add('is-current');
+      const point = move?.to ?? origin;
+      const [x, y] = projected[next] ?? [280, 160];
+      tip.setAttribute('cx', String(x));
+      tip.setAttribute('cy', String(y));
+      position.textContent = `${move ? `Satır ${move.line} · ` : ''}${point.map((v, i) => `${'XYZ'[i]} ${format.format(v)}`).join(' · ')} mm`;
+      const changes = move?.to.flatMap((value, axis) =>
+        value === move.from[axis] ? [] : [`${'XYZ'[axis]} ${signed.format(value - move.from[axis])} mm`]
+      );
+      detail.textContent = move
+        ? `${move.rapid ? 'G0 · Hızlı konumlandırma' : 'G1 · Doğrusal ilerleme'}: ${changes?.join(' · ') || 'Eksen konumu değişmedi'}`
+        : 'Başlangıç konumu';
+      step.setAttribute('aria-valuetext', `${next} / ${moves.length}. ${position.textContent}. ${detail.textContent}`);
+    };
+    const run = () => {
+      stop();
+      layer.replaceChildren();
+      visible = 0;
+      moves = [];
+      projected = [];
+      try {
+        moves = previewGcode(code.value);
+        if (moves.length > 3000) throw new Error('Önizleme en fazla 3.000 hareket gösterebilir.');
+        const points = [origin, ...moves.map((move) => move.to)];
+        const magnitude = points.reduce((max, point) => Math.max(max, ...point.map(Math.abs)), 1);
+        const plane = points.map(([x, y, z]) => [(x / magnitude - y / magnitude) * 0.87, (x / magnitude + y / magnitude) * 0.5 - z / magnitude]);
+        const minX = Math.min(...plane.map(([x]) => x));
+        const maxX = Math.max(...plane.map(([x]) => x));
+        const minY = Math.min(...plane.map(([, y]) => y));
+        const maxY = Math.max(...plane.map(([, y]) => y));
+        const factor = 1 / Math.max((maxX - minX) / 460, (maxY - minY) / 210, 0.0001);
+        projected = plane.map(([x, y]) => [290 + (x - (minX + maxX) / 2) * factor, 150 + (y - (minY + maxY) / 2) * factor]);
+        const fragment = document.createDocumentFragment();
+        moves.forEach((move, i) => {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          ['x1', 'y1', 'x2', 'y2'].forEach((attr, j) => line.setAttribute(attr, String(projected[i + Math.floor(j / 2)][j % 2])));
+          if (move.rapid) line.classList.add('rapid');
+          line.setAttribute('visibility', 'hidden');
+          fragment.append(line);
+        });
+        layer.append(fragment);
+        status.textContent = moves.length ? `${moves.length} hareket. Kaydırıcıyla her adımı inceleyebilirsin.` : 'Çizilecek hareket yok.';
+      } catch (error) {
+        moves = [];
+        status.textContent = error instanceof Error ? error.message : 'Program okunamadı.';
+      }
+      step.max = String(moves.length);
+      step.disabled = play.disabled = reset.disabled = !moves.length;
+      showStep(moves.length);
+    };
+    function loadExample() {
+      code.value = examples[example.value as keyof typeof examples];
+      run();
+    }
+    example.addEventListener('change', loadExample);
+    root.querySelector('[data-preview-run]')?.addEventListener('click', run);
+    reset.addEventListener('click', () => { stop(); showStep(0); });
+    step.addEventListener('input', () => { stop(); showStep(Number(step.value)); });
+    play.addEventListener('click', () => {
+      if (timer) { stop(); return; }
+      if (visible >= moves.length) showStep(0);
+      playLabel.textContent = 'Duraklat';
+      root.classList.add('is-playing');
+      timer = setInterval(() => {
+        if (visible >= moves.length) stop();
+        else showStep(visible + 1);
+      }, 450);
+    });
+    window.addEventListener('pagehide', stop);
+    if (new URLSearchParams(window.location.search).get('ornek') === 'dikdortgen') {
+      example.value = 'absolute';
+    }
+    loadExample();
+  }
+</script>

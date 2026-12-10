@@ -1,0 +1,16 @@
+---
+title: Eksenler ve G kodu önizlemesi
+description: X, Y ve Z hareketlerini açıklamalı örneklerle tarayıcıda adım adım izle.
+---
+
+import GcodePreview from '../../../components/GcodePreview.astro';
+
+Masa düzleminde X ve Y, düzleme dik yönde Z vardır. Örneği değiştirip hareket kaydırıcısını kullanarak her komutun takım ucunu nereye taşıdığını gör.
+
+<GcodePreview />
+
+## Desteklenen komutlar
+
+Bu eğitim aracı G0/G1 doğrusal hareketleri, G20/G21 birimlerini, G90/G91 mesafe kiplerini, pozitif F sözcüğünü ve M2/M30 program sonunu okur. Çıktı milimetredir. Yay, takım ve iş koordinatı ofsetleri ile makineye özgü komutlar hata olarak gösterilir. Önizleme tarayıcıda çalışır ve makineye bağlantı kurmaz.
+
+[Komut kütüphanesi](/egitim/kod-sozlugu/) · [Grbl geliştirici belgeleri](https://github.com/gnea/grbl/blob/master/README.md)

@@ -1,0 +1,93 @@
+---
+import parts from '../data/parts.json';
+import PinMap from './PinMap.astro';
+
+interface Props {
+  mode: 'ortak' | 'motor';
+}
+
+const { mode } = Astro.props;
+---
+
+<section class="parts-tool" data-parts-list data-initial-mode={mode} aria-labelledby="parts-list-title">
+  <div class="parts-filter">
+    <label>
+      Kurulum türü
+      <select data-parts-mode>
+        <option value="all">Tüm parçalar</option>
+        <option value="ortak" selected={mode === 'ortak'}>Ortak</option>
+        <option value="motor" selected={mode === 'motor'}>Motor</option>
+      </select>
+    </label>
+    <label>
+      Parça ara
+      <input type="search" data-parts-search placeholder="Parça veya not ara" />
+    </label>
+    <label class="parts-required-filter">
+      <input type="checkbox" data-parts-required />
+      Sadece zorunlu
+    </label>
+  </div>
+
+  <div class="parts-table-scroll">
+    <table class="parts-table">
+      <caption id="parts-list-title">Filtrelenebilir parça listesi · fiyat belirtilmez</caption>
+      <thead>
+        <tr>
+          <th scope="col">Bende var</th>
+          <th scope="col">Parça</th>
+          <th scope="col">Adet</th>
+          <th scope="col">Not ve bağlantı</th>
+        </tr>
+      </thead>
+      <tbody>
+        {parts.map((part) => (
+          <tr
+            data-part-row
+            data-part-id={part.id}
+            data-part-modes={part.mod.join(',')}
+            data-part-required={String(part.zorunlu)}
+          >
+            <td data-label="Bende var">
+              <input
+                type="checkbox"
+                data-part-owned
+                aria-label={`Bende var: ${part.ad}`}
+              />
+            </td>
+            <th scope="row" data-label="Parça">
+              {part.ad}
+              {!part.zorunlu && <span class="optional-tag">İsteğe bağlı</span>}
+            </th>
+            <td data-label="Adet">{part.adet}</td>
+            <td data-label="Not ve bağlantı">
+              {part.not}
+              {part.bagliBolum.length > 0 && (
+                <span class="part-references">
+                  {part.bagliBolum.map((section) => (
+                    <> <a href={section.url}>{section.etiket}</a></>
+                  ))}
+                </span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="parts-summary">
+    <div class="parts-progress-copy">
+      <progress data-parts-progress value="0" max="1">0/1</progress>
+      <span data-parts-count aria-live="polite">0/0 parça tamam</span>
+    </div>
+    <button type="button" class="guide-button" data-parts-copy>Alışveriş listesini kopyala</button>
+    <output data-parts-message aria-live="polite"></output>
+  </div>
+</section>
+
+<PinMap mode={mode} />
+
+<script>
+  import '../scripts/parts-list.js';
+</script>

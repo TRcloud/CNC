@@ -1,0 +1,106 @@
+---
+const stories = [
+  {
+    id: 'kesfet', title: 'Makineyi parça parça keşfet',
+    description: 'Tabla işi taşır, köprü takım grubunu destekler, Z taşıyıcısı takımı dikey yönde hareket ettirir. Çizimdeki işaretlerden her parçanın açıklamasını ve ilgili teknik bölümü aç.',
+    steps: ['Parça atlasını aç.', 'Çizimde bir işarete ya da Köprü gibi bir parça adına dokun.', 'Açılan paneldeki rehber bağlantısını izle.'],
+    links: [['Parça atlasını aç', '/egitim/parca-atlasi/'], ['Motor bağlantı şemasını aç', '/baslangic/parcalar-motor/#schematic']],
+  },
+  {
+    id: 'hareket', title: 'Takımın hangi yoldan gittiğini gör',
+    description: 'Örnek G kodunu aç ve takım ucunun X, Y, Z konumlarını izle. Kaydırıcı, bir satırın hareketi nasıl değiştirdiğini görmeni sağlar.',
+    steps: ['X, Y ve Z eksenleri örneğini seç.', 'Oynat ile yolu izle veya kaydırıcıyla tek adıma git.'],
+    links: [['Takım yolu önizlemesini aç', '/egitim/takim-yolu/'], ['G/M kodları sözlüğünü aç', '/egitim/kod-sozlugu/']],
+  },
+  {
+    id: 'kaydet', title: 'Çalışmanı fotoğraf ve notla kaydet',
+    description: 'Bir montaj fotoğrafından günlük kaydı başlat. Ölçümleri, kullanılan parçaları ve çözüm notlarını proje defterinde sakla. Sunum için fotoğraflı A4 raporu hazırla.',
+    steps: ['Arşivde fotoğrafı veya belgeyi aç.', 'Günlüğe ekle düğmesine bas ve çalışma notunu yaz.', 'Rapor ekranında günlük metnini ve ekli fotoğrafları seç.'],
+    links: [['Arşivi aç', '/atolye/#/arsiv'], ['Yeni not yaz', '/atolye/#/gunluk?yeni=1'], ['Proje raporunu aç', '/atolye/#/rapor']],
+  },
+  {
+    id: 'bul', title: 'Rehberi ve kişisel kayıtlarını bul',
+    description: 'Tümünde ara alanında rehber bölümlerini, Atölye kayıtlarını ve arşiv dosyalarını ara. Rehberde sık açtığın bölümleri favorilere ekle.',
+    steps: ['Tümünde ara düğmesini aç.', 'Bir konu, kayıt adı veya dosya adı yaz.'],
+    links: [['Tümünde ara', '/atolye/?ara=1'], ['Yedekleme ve geri yükleme', '/atolye/#/ayarlar']],
+  },
+];
+---
+
+<p class="release-intro">Bir parçayı tanı, takım hareketini önizle ve kendi çalışmanı kaydet. Aşağıdaki örnekler, her aracı nerede bulacağını ve ilk adımı nasıl atacağını gösteriyor.</p>
+<nav class="release-nav" aria-label="Yenilik konuları">
+  {stories.map((story, i) => <a href={`#yenilik-${story.id}`}>{['Makine atlası', 'Takım yolu', 'Proje defteri', 'Arama ve yedek'][i]}</a>)}
+</nav>
+
+<div class="release-stories">
+  {stories.map((story) => (
+    <section class="release-story" id={`yenilik-${story.id}`} aria-labelledby={`title-${story.id}`}>
+      <figure class="release-art">
+        <svg viewBox="0 0 240 165" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {story.id === 'kesfet' && <>
+            <path d="m27 102 78-23 107 32v15l-86 25-99-33zM27 102l99 33 86-24M126 135v16M48 106l74-23m-50 31 75-23m-50 31 75-23m-50 31 75-23" />
+            <path class="accent" d="M48 98V54l21-8 100 29v50l-17 5V86L66 61v33zM48 54l104 32 17-11" />
+            <path d="m97 68 16-5 20 6v29l-16 6-20-6zM97 68l20 6 16-5m-16 5v30m-5-2v13" />
+            <circle class="accent" cx="174" cy="49" r="13"/><path class="accent" d="M168 59l-13 14"/><text x="174" y="54" text-anchor="middle">2</text>
+          </>}
+          {story.id === 'hareket' && <>
+            <path d="M45 112l75 23 77-23-78-23zm0 0v14l75 23 77-23v-14m-77 23v14" />
+            <path class="accent" d="m72 110 47-15 50 15-42 14-32-10 26-8 19 6" />
+            <path class="accent" stroke-dasharray="4 5" d="M140 112V60"/>
+            <circle class="accent" cx="140" cy="60" r="5"/>
+            <path d="M48 70V41m0 29 31 9m-31-9-22 7"/><text x="40" y="35">Z</text><text x="83" y="86">X</text><text x="14" y="88">Y</text>
+          </>}
+          {story.id === 'kaydet' && <>
+            <rect x="27" y="34" width="91" height="79" rx="4"/><path class="accent" d="m37 95 23-23 16 13 12-9 19 19"/><circle class="accent" cx="88" cy="59" r="6" />
+            <path d="M128 49h51l30 31v57h-81zM179 49v31h30m-67 17h52m-52 12h52m-52 12h34"/>
+            <path class="accent" d="M74 129h38m-8-7 8 7-8 7"/>
+          </>}
+          {story.id === 'bul' && <>
+            <rect x="29" y="36" width="182" height="33" rx="5"/><circle class="accent" cx="49" cy="51" r="6"/><path class="accent" d="m54 56 6 6m11-11h92"/>
+            <path d="M38 88h132m-132 19h159m-159 20h106"/><path class="accent" d="M195 85h14v14l-7-4-7 4z"/>
+          </>}
+        </svg>
+      </figure>
+      <div class="release-story-copy">
+        <h2 id={`title-${story.id}`}>{story.title}</h2>
+        <p>{story.description}</p>
+        <ol>{story.steps.map((step) => <li>{step}</li>)}</ol>
+        <div class="release-links">
+          {story.links.map(([label, href], index) => <a class:list={{ 'guide-button': index === 0 }} href={href}>{label} →</a>)}
+        </div>
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .release-intro { max-width: 56ch; color: var(--muted); }
+  .release-nav { display: flex; flex-wrap: wrap; gap: .45rem 1rem; padding-block: .75rem; border-block: 1px solid var(--line); }
+  .release-stories { display: grid; gap: 1.4rem; margin-block: 1.5rem 2rem; }
+  .release-story {
+    display: grid; grid-template-columns: minmax(7rem, .85fr) minmax(0, 1.65fr); margin: 0;
+    border: 1px solid var(--line); background: var(--panel); scroll-margin-top: 6rem;
+  }
+  .release-story:target { border-color: var(--accent-ink); }
+  .release-art {
+    display: grid; place-items: center; min-width: 0; margin: 0; padding: .6rem;
+    border-right: 1px solid var(--line); color: var(--muted);
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .release-art svg { width: min(100%, 15rem); }
+  .release-art .accent { color: var(--accent-ink); }
+  .release-art text { font: 14px var(--font-mono); fill: var(--accent-ink); stroke: none; }
+  .release-story-copy { margin: 0; padding: clamp(.85rem, 3vw, 1.4rem); }
+  .release-story-copy h2 { margin: 0; line-height: 1.18; }
+  .release-story-copy p { margin-block: .55rem; }
+  .release-story-copy ol { margin-block: .65rem 1rem; }
+  .release-links { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+  .release-links a { margin: 0; }
+  @media (max-width: 52rem) {
+    .release-story { grid-template-columns: minmax(0, 1fr); }
+    .release-art { border-right: none; border-bottom: 1px solid var(--line); }
+    .release-art svg { max-height: 9rem; }
+  }
+</style>

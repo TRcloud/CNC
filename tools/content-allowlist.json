@@ -1,0 +1,6 @@
+{
+  "headings": [".*lazer.*"],
+  "tableRows": [".*(lazer|lasergrbl).*"],
+  "codeBlocks": [],
+  "codes": []
+}

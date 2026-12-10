@@ -1,0 +1,181 @@
+---
+const machineParts = [
+  { id: 'tabla', name: 'Tabla', label: 'İş parçasının oturduğu yüzey', description: 'Tabla, iş parçasını ve bağlama elemanlarını taşır. Yüzeyin takım yoluna göre hizası, kesme derinliğinin tutarlı kalmasını etkiler.', href: '/bolumler/21-mekanik-gonye-spindle-backlash/', action: 'Mekanik hizalamayı incele', x: 47, y: 72 },
+  { id: 'kopru', name: 'Köprü', label: 'Takım taşıyıcısının dayanağı', description: 'Köprü, takım taşıyıcısını tablanın üzerinde destekler. Köprünün gönyesi ve rijitliği, takımın yük altında parça üzerinde izlediği yolu etkiler.', href: '/bolumler/21-mekanik-gonye-spindle-backlash/', action: 'Köprü ve gönye kontrollerini aç', x: 30, y: 29 },
+  { id: 'z', name: 'Z taşıyıcısı', label: 'Takımın dikey hareketi', description: 'Z taşıyıcısı, takımı tablaya doğru indirir ve tabladan uzaklaştırır. Bu hareket, takımın parçaya yaklaşmasını ve işleme derinliğini belirler.', href: '/egitim/takim-yolu/', action: 'Z hareketini önizle', x: 50, y: 46 },
+  { id: 'tahrik', name: 'Tahrik', label: 'Motor dönüşünden doğrusal harekete', description: 'Step motorun dönmesi vida veya kayış üzerinden eksen hareketine dönüşür. Bir turdaki ilerleme, adım sayısı ile mesafe arasındaki bağı kurar.', href: '/atolye/#/araclar', action: 'Steps/mm hesabını aç', x: 87, y: 70 },
+];
+const parts = [
+  { id: 'uno', name: 'Arduino UNO R3', description: 'Grbl yazılımını çalıştıran kontrol kartı. Kart revizyonunu üretici çizimiyle eşleştir.' },
+  { id: 'shield', name: 'CNC Shield', description: 'Sürücü modüllerinin ve CNC sinyallerinin bağlantı kartı. Modül yönü için kendi kartındaki işaretleri kullan.' },
+  { id: 'driver', name: 'A4988 sürücü', description: 'Adım ve yön sinyallerini motor bobin akımına dönüştürür. Referans gerilimi bağıntısı kullanılan algılama direncine bağlıdır.' },
+  { id: 'motor', name: 'Step motor', description: 'Mekanik tahriki adım adım döndürür. Kablo renklerini bobin eşlemesi olarak varsayma.' },
+  { id: 'screw', name: 'Tahrik vidası', description: 'Dönmeyi doğrusal harekete çevirir. Steps/mm hesabında bir turdaki ilerleme mesafesi kullanılır.' },
+  { id: 'rail', name: 'Lineer kızak', description: 'Hareketli grubu doğrultusunda taşır. Tahrik ve kılavuzlama işlevleri birbirinden ayrıdır.' },
+];
+const partLinks = {
+  uno: ['/bolumler/01-donanim-kurulumu/', 'Donanım kurulumunu aç'],
+  shield: ['/bolumler/04-cnc-shield-pinout-lojik-yapi/', 'Pin haritasını aç'],
+  driver: ['/bolumler/02-a4988-vref-akim-sinirlama/', 'A4988 rehberini aç'],
+  motor: ['/baslangic/parcalar-ortak/', 'Ortak parça listesini aç'],
+  screw: ['/atolye/#/araclar', 'Steps/mm hesabını aç'],
+  rail: ['/bolumler/21-mekanik-gonye-spindle-backlash/', 'Mekanik kontrolü aç'],
+};
+---
+
+<p>Çizimde bir işarete veya parça adına dokun. Açılan panelde parçanın görevini ve ilgili rehber bölümünü gör.</p>
+<fieldset class="education-machine">
+  <legend>Makine üzerinde keşfet</legend>
+  <div class="machine-selectors">
+    {machineParts.map((part, index) => (
+      <div class="machine-choice">
+        <input type="radio" id={`machine-${part.id}`} name="machine-part" value={part.id}
+          checked={index === 0} aria-label={part.name} aria-controls={`machine-panel-${part.id}`} />
+        <label for={`machine-${part.id}`}>
+          <span class="machine-index" aria-hidden="true">{index + 1}</span><span>{part.name}</span>
+        </label>
+      </div>
+    ))}
+  </div>
+  <figure class="machine-drawing">
+  <div class="machine-stage">
+  <svg viewBox="0 0 520 285" role="img" aria-labelledby="machine-atlas-caption">
+    <g data-machine-part="tabla" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M50 167 240 116 467 181 467 201 272 256 50 189Z M50 167 272 236 467 181 M272 236v20" />
+      <path d="M85 159 309 225M121 149 345 215M158 139 381 205M195 129 416 195" />
+    </g>
+    <g data-machine-part="kopru" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M103 172V71l36-11 206 62v103l-27 8v-92L132 85v78zM103 71l215 70 27-19M318 141v92M122 80l196 61" />
+    </g>
+    <g data-machine-part="z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="m218 105 27-8 42 13v55l-27 8-42-13z M218 105l42 13 27-8M260 118v55M235 166v16l22 7 18-5v-15M255 189v15" />
+    </g>
+    <g data-machine-part="tahrik" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="m349 220 92-26m-95 18 92-26m-69 17 4 10m10-14 4 10m10-14 4 10m10-14 4 10m10-14 4 10m8-14 25-7 22 7v22l-25 7-22-7zM437 188l22 7 25-7m-25 7v22" />
+    </g>
+    <path class="atlas-motion" data-motion="z" d="M293 147v49m-5-43 5-6 5 6m-10 37 5 6 5-6" />
+    <path class="atlas-motion" data-motion="tahrik" d="m349 236 75-22m-67 26-8-4 5-8m62-18 8 4-5 8" />
+  </svg>
+  {machineParts.map((part, index) => (
+    <label for={`machine-${part.id}`} class="machine-hotspot" data-hotspot={part.id}
+      aria-hidden="true" style={`--pin-x: ${part.x}%; --pin-y: ${part.y}%`}>{index + 1}</label>
+  ))}
+  </div>
+  <figcaption id="machine-atlas-caption">Masaüstü CNC makinesi · kavramsal izometrik çizim</figcaption>
+  </figure>
+  <div class="machine-panels" aria-live="polite">
+    {machineParts.map((part) => (
+      <section class="machine-panel" data-panel={part.id} id={`machine-panel-${part.id}`}>
+        <h3>{part.name}</h3>
+        <strong>{part.label}</strong>
+        <p>{part.description}</p>
+        {(part.id === 'z' || part.id === 'tahrik') && (
+          <button class="guide-button" type="button" data-atlas-motion={part.id} aria-pressed="false">
+            {part.id === 'z' ? 'Dikey hareketi göster' : 'Doğrusal ilerlemeyi göster'}
+          </button>
+        )}
+        <a href={part.href}>{part.action} →</a>
+        <a class="machine-note" href={`/atolye/#/gunluk?${new URLSearchParams({ yeni: '1', parca: part.name }).toString()}`}>Bu parça için not yaz →</a>
+      </section>
+    ))}
+  </div>
+</fieldset>
+<ul class="education-atlas" role="list">
+  {parts.map((part) => (
+    <li>
+      <svg viewBox="0 0 120 75" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        {part.id === 'uno' && <path d="M10 25 64 8 109 30 109 51 55 68 10 46ZM10 25l45 22 54-17M55 47v21M29 26l19-6 19 9-19 6ZM70 18l17 8m-19-2 16 8M21 35l15 7v13l-15-7Z" />}
+        {part.id === 'shield' && <path d="M9 26 66 7 112 30 112 47 55 66 9 43ZM9 26l46 23 57-19M55 49v17M28 27l20-7 13 7-20 7Zm22 12 20-7 13 7-20 7Zm14-22 20-7m-16 12 19-6" />}
+        {part.id === 'driver' && <path d="M18 29 70 13 102 29 102 49 51 65 18 49ZM18 29l33 17 51-17M51 46v19M39 27l22-7 19 9-23 8ZM22 49v9m12-4v9m13-3v9m17-9v8m13-12v8m13-12v8" />}
+        {part.id === 'motor' && <path d="M13 24 56 10 97 28 97 53 53 67 13 50ZM13 24l40 18 44-14M53 42v25M29 30l41-13m-30 19 41-13M67 50l39-11 7 3v7L72 61l-5-3Z" />}
+        {part.id === 'screw' && <path d="M12 53 99 19l10 5v9L22 68l-10-6ZM20 51l9 13m3-18 9 13m3-18 9 13m3-18 9 13m3-18 9 13m3-18 9 13m3-18 9 13" />}
+        {part.id === 'rail' && <path d="M7 47 88 14 112 25 112 34 31 67 7 56ZM7 47l24 11 81-33M31 58v9M35 33l28-12 24 11v13L59 57 35 46ZM35 33l24 11 28-12M59 44v13" />}
+      </svg>
+      <strong>{part.name}</strong>
+      <p>{part.description}</p>
+      <a href={partLinks[part.id as keyof typeof partLinks][0]}>{partLinks[part.id as keyof typeof partLinks][1]} →</a>
+    </li>
+  ))}
+</ul>
+
+<script>
+  for (const machine of document.querySelectorAll('.education-machine')) {
+    const buttons = machine.querySelectorAll<HTMLButtonElement>('[data-atlas-motion]');
+    machine.addEventListener('change', () => {
+      machine.removeAttribute('data-active-motion');
+      buttons.forEach((button) => button.setAttribute('aria-pressed', 'false'));
+    });
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const active = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(active));
+        if (active) machine.setAttribute('data-active-motion', button.dataset.atlasMotion!);
+        else machine.removeAttribute('data-active-motion');
+      });
+    }
+  }
+</script>
+
+<style>
+  .atlas-motion { display: none; fill: none; stroke: var(--accent-ink); stroke-width: 3; }
+  [data-active-motion="z"] [data-motion="z"],
+  [data-active-motion="tahrik"] [data-motion="tahrik"] { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-active-motion="z"] [data-machine-part="z"] { animation: atlas-z 1.1s ease-in-out; }
+    [data-active-motion="tahrik"] [data-motion="tahrik"] { animation: atlas-drive 1.1s ease-in-out; }
+  }
+  @keyframes atlas-z { 35% { transform: translateY(-12px); } 70% { transform: translateY(10px); } }
+  @keyframes atlas-drive { 35% { transform: translate(-12px, 4px); } 70% { transform: translate(12px, -4px); } }
+  .education-machine { min-inline-size: 0; border-radius: var(--r-md); }
+  .education-machine legend {
+    max-width: 100%; padding-inline: .5rem; font: 650 1rem/1.35 var(--font-head); color: var(--text);
+  }
+  .machine-selectors {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin-block: .15rem .65rem;
+  }
+  .machine-choice { position: relative; min-width: 0; margin: 0; }
+  .machine-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .machine-choice label, .machine-hotspot {
+    display: grid; place-items: center; min-height: 2.75rem; margin: 0;
+    border: 1px solid var(--line-strong); color: var(--text); background: var(--panel-2);
+    cursor: pointer;
+  }
+  .machine-choice label {
+    grid-template-columns: auto minmax(0, 1fr); gap: .42rem; padding: .42rem .52rem;
+    align-items: center; justify-items: start; height: 100%; border-radius: var(--r-md);
+    font: 600 .9rem/1.2 var(--font-head); overflow-wrap: break-word;
+  }
+  .machine-choice label:hover { border-color: var(--accent-ink); }
+  .machine-index {
+    display: grid; place-items: center; width: 1.35rem; height: 1.35rem;
+    border-radius: 50%; border: 1px solid var(--line-strong);
+    font: .72rem/1 var(--font-mono); color: var(--muted);
+  }
+  .machine-choice input:checked + label .machine-index { border-color: currentColor; color: inherit; }
+  .machine-choice input:focus-visible + label { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+  .machine-choice input:checked + label { border-color: var(--accent-ink); color: var(--accent-ink); }
+  .machine-stage { position: relative; max-width: 34rem; margin-inline: auto; }
+  .machine-hotspot {
+    position: absolute; top: var(--pin-y); left: var(--pin-x); transform: translate(-50%, -50%);
+    width: 2.65rem; border-radius: 50%; border-color: var(--accent-ink); font-family: var(--font-mono);
+  }
+  .machine-drawing { margin: .65rem 0; }
+  .machine-drawing figcaption { font-size: .82rem; line-height: 1.45; color: var(--muted); }
+  .machine-panel { display: none; padding: 1rem; border: 1px solid var(--line); border-left: 3px solid var(--accent-ink); border-radius: var(--r-md); background: var(--bg); }
+  .machine-panel h3 { margin: 0 0 .35rem; }
+  .machine-panel p { margin: .45rem 0; }
+  .machine-note { display: inline-block; margin-inline-start: .8rem; }
+  [data-machine-part] { transition: color 220ms ease; }
+  .education-machine:has(#machine-tabla:checked) :is([data-machine-part="tabla"], [data-hotspot="tabla"]),
+  .education-machine:has(#machine-kopru:checked) :is([data-machine-part="kopru"], [data-hotspot="kopru"]),
+  .education-machine:has(#machine-z:checked) :is([data-machine-part="z"], [data-hotspot="z"]),
+  .education-machine:has(#machine-tahrik:checked) :is([data-machine-part="tahrik"], [data-hotspot="tahrik"]) { color: var(--accent-ink); }
+  .education-machine:has(#machine-tabla:checked) [data-panel="tabla"],
+  .education-machine:has(#machine-kopru:checked) [data-panel="kopru"],
+  .education-machine:has(#machine-z:checked) [data-panel="z"],
+  .education-machine:has(#machine-tahrik:checked) [data-panel="tahrik"] { display: block; }
+  @media (max-width: 65rem) {
+    .machine-selectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { [data-machine-part] { transition: none; } }
+</style>

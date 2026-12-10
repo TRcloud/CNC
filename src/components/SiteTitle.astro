@@ -1,0 +1,8 @@
+---
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title sl-flex" aria-label={siteTitle}>
+  <span class="site-brand-mark" aria-hidden="true">CNC</span>
+  <span class="site-brand-name" aria-hidden="true">Rehberi</span>
+</a>

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "arduino-uno",
+    "ad": "Arduino Uno R3 (CH340 klon da olur)",
+    "adet": "1",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "GRBL 1.1h yüklü; firmware ve pin yapılandırması için §20.",
+    "bagliBolum": [{ "etiket": "§20", "url": "/bolumler/20-firmware-derleme-ayarlari/" }]
+  },
+  {
+    "id": "cnc-shield",
+    "ad": "CNC Shield V3.0",
+    "adet": "1",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Uno üzerine takılır; klon kartın işaretlerini §1–4 ile doğrula.",
+    "bagliBolum": [{ "etiket": "§1–4", "url": "/bolumler/04-cnc-shield-pinout-lojik-yapi/" }]
+  },
+  {
+    "id": "stepper-drivers",
+    "ad": "Step motor sürücü (A4988 / DRV8825 / TMC2100)",
+    "adet": "3–4",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "X, Y, Z ve isteğe bağlı A ekseni; Vref ve soğutmayı ayarla.",
+    "bagliBolum": [{ "etiket": "§2", "url": "/bolumler/02-a4988-vref-akim-sinirlama/" }]
+  },
+  {
+    "id": "nema17",
+    "ad": "NEMA 17 step motor",
+    "adet": "3–4",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Makine eksenlerinin sayısına göre.",
+    "bagliBolum": [{ "etiket": "§1", "url": "/bolumler/01-donanim-kurulumu/" }]
+  },
+  {
+    "id": "stepper-supply",
+    "ad": "Güç kaynağı (12–24 V)",
+    "adet": "1",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Stepper ve başlık yükünü ayrı hesapla; motorun etiketini doğrula.",
+    "bagliBolum": [{ "etiket": "§12", "url": "/bolumler/12-usb-seri-ve-baud/" }]
+  },
+  {
+    "id": "shield-capacitor",
+    "ad": "Shield güç girişi için 100 µF (≥35 V) elektrolitik kondansatör",
+    "adet": "1",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Sürücülerin yakınına; polariteyi ve gerilim değerini doğrula.",
+    "bagliBolum": [{ "etiket": "§1", "url": "/bolumler/01-donanim-kurulumu/" }]
+  },
+  {
+    "id": "limit-switch",
+    "ad": "Mekanik limit switch",
+    "adet": "3–6",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Homing için; sinyal pinlerini kart tablosuyla doğrula.",
+    "bagliBolum": [{ "etiket": "§7", "url": "/bolumler/07-z-probe-candle-height-map/" }]
+  },
+  {
+    "id": "estop",
+    "ad": "Acil durdurma (E-Stop) butonu",
+    "adet": "1",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Kolay erişilen, kilitlemeli mantar tip tercih et; güç kesme davranışını test et.",
+    "bagliBolum": [{ "etiket": "§22", "url": "/bolumler/22-fiziksel-acil-durdurma/" }]
+  },
+  {
+    "id": "fuse-holder",
+    "ad": "Sigorta ve sigorta yuvası",
+    "adet": "1–2",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Uygun değeri yüke ve kabloya göre seç; motor hattı sigortası ayrıca listelenir.",
+    "bagliBolum": [{ "etiket": "§25", "url": "/bolumler/25-ek-guvenlik-atolye-notlari/" }]
+  },
+  {
+    "id": "shielded-wire",
+    "ad": "Ekranlı kablo, kablo kanalı ve klemens",
+    "adet": "İhtiyaca göre",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Sinyal ve güç kablolarını uygun şekilde ayır; EMI için §12–15.",
+    "bagliBolum": [{ "etiket": "§13", "url": "/bolumler/13-emi-limit-switch/" }]
+  },
+  {
+    "id": "usb-cable",
+    "ad": "Kısa, ferrit çekirdekli USB-B kablosu",
+    "adet": "1",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Bilgisayar ile Uno bağlantısı; spindle güç kablolarından ayrı yönlendir.",
+    "bagliBolum": [{ "etiket": "§12", "url": "/bolumler/12-usb-seri-ve-baud/" }]
+  },
+  {
+    "id": "driver-cooling",
+    "ad": "Sürücüler için soğutucu ve küçük fan",
+    "adet": "3–4",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Sürücülerin ısınmasını azaltmak için.",
+    "bagliBolum": [{ "etiket": "§2", "url": "/bolumler/02-a4988-vref-akim-sinirlama/" }]
+  },
+  {
+    "id": "microstep-jumpers",
+    "ad": "MS1–MS3 jumper kapakları",
+    "adet": "9–12",
+    "mod": ["ortak"],
+    "zorunlu": true,
+    "not": "Mikro adım ayarını sürücü tablosuyla doğrula.",
+    "bagliBolum": [{ "etiket": "§3", "url": "/bolumler/03-mikro-adim-jumper-ayarlari/" }]
+  },
+  {
+    "id": "rs775",
+    "ad": "RS-775 fırçalı DC motor",
+    "adet": "1",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "Etiketten gerilim ve akımı oku; üretici datasheet'ini esas al.",
+    "bagliBolum": [{ "etiket": "§14", "url": "/bolumler/14-spindle-mosfet-diyot/" }]
+  },
+  {
+    "id": "mosfet-pwm",
+    "ad": "Yüksek akımlı MOSFET PWM motor sürücü modülü",
+    "adet": "1",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "3,3–5 V PWM girişini ve motorun sürekli/kalkış akımını karşılamalı; D11 yalnızca sinyaldir.",
+    "bagliBolum": [{ "etiket": "§14", "url": "/bolumler/14-spindle-mosfet-diyot/" }]
+  },
+  {
+    "id": "flyback-diode",
+    "ad": "Schottky freewheel (flyback) diyot",
+    "adet": "1",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "Modülde yoksa ekle; akım değeri motor akımından yüksek olmalı ve polariteyi doğrula.",
+    "bagliBolum": [{ "etiket": "§14", "url": "/bolumler/14-spindle-mosfet-diyot/" }]
+  },
+  {
+    "id": "motor-capacitors",
+    "ad": "100 nF seramik kondansatör",
+    "adet": "3",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "Biri motor terminalleri arasına, ikisi terminallerden gövdeye; §13 EMI notlarını incele.",
+    "bagliBolum": [{ "etiket": "§13", "url": "/bolumler/13-emi-limit-switch/" }]
+  },
+  {
+    "id": "motor-fuse",
+    "ad": "Motora uygun sigorta",
+    "adet": "1",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "10–15 A yalnızca örnektir; motor, kalkış/sıkışma akımı ve kabloya göre seç.",
+    "bagliBolum": [{ "etiket": "§25", "url": "/bolumler/25-ek-guvenlik-atolye-notlari/" }]
+  },
+  {
+    "id": "er11-collet",
+    "ad": "3,17 mm / ER11 mandren veya uygun kelepçe",
+    "adet": "1",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "Freze ucunu motor miline uygun biçimde sabitlemek için.",
+    "bagliBolum": [{ "etiket": "§18", "url": "/bolumler/18-kazima-parametreleri/" }]
+  },
+  {
+    "id": "motor-mount",
+    "ad": "775 motor tutucu / bağlama bloğu",
+    "adet": "1",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "Motoru Z eksenine sağlam ve hizalı monte etmek için.",
+    "bagliBolum": [{ "etiket": "§21", "url": "/bolumler/21-mekanik-gonye-spindle-backlash/" }]
+  },
+  {
+    "id": "mill-bits",
+    "ad": "3,175 mm saplı freze uçları (V-bit, düz, PCB)",
+    "adet": "3–5",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "Ucu ve ilerlemeyi malzemeye göre seç; PCB için §19.",
+    "bagliBolum": [{ "etiket": "§19", "url": "/bolumler/19-pcb-kazima-is-akisi/" }]
+  },
+  {
+    "id": "dust-ppe",
+    "ad": "Toz maskesi ve koruyucu gözlük",
+    "adet": "1",
+    "mod": ["motor"],
+    "zorunlu": true,
+    "not": "Talaş ve toz için; takım dönerken el, saç ve eldiveni milden uzak tut.",
+    "bagliBolum": [{ "etiket": "§25", "url": "/bolumler/25-ek-guvenlik-atolye-notlari/" }]
+  },
+  {
+    "id": "dust-extraction",
+    "ad": "Talaş emme / süpürme",
+    "adet": "İsteğe bağlı",
+    "mod": ["motor"],
+    "zorunlu": false,
+    "not": "Toz kontrolüne yardımcı olur.",
+    "bagliBolum": [{ "etiket": "§25", "url": "/bolumler/25-ek-guvenlik-atolye-notlari/" }]
+  }
+]

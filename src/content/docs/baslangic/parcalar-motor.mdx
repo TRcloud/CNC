@@ -1,0 +1,51 @@
+---
+title: "RS-775 Motorlu Spindle Kurulumu ve Parça Listesi"
+description: RS-775 fırçalı motor, MOSFET PWM modülü, güvenli D11 bağlantısı, GRBL ayarları ve interaktif alışveriş listesi.
+draft: false
+---
+
+import PartsList from '../../../components/PartsList.astro';
+import WiringDiagram from '../../../components/WiringDiagram.astro';
+
+RS-775, uygun bir MOSFET'li PWM sürücü üzerinden kontrol edilen fırçalı DC motordur. Buradaki motor gerilimi, akımı ve devir bilgileri **tipik değerlerdir**; motorunun etiketi ve üretici datasheet'i esas alınmalıdır.
+
+:::caution[Motor güvenliği — bağlantıdan önce oku]
+- **RS-775'i Arduino pinine doğrudan bağlama.** D11 bir kontrol sinyali verir. Motorun beslemesi ve kalkış akımı için üretici belgesine uygun **MOSFET'li PWM sürücü modülü** kullan.
+- Motor ayrı güç hattından beslensin; **Arduino/CNC Shield GND, modül GND ve motor güç kaynağı GND ortak** olmalıdır.
+- Motora paralel **freewheel/flyback diyot** bulunmalı. Modülde yoksa motor akımından yüksek akım değerli Schottky diyot ekle; katot (+) tarafında olmalı.
+- Fırçalı motor EMI üretir. Motor terminalleri arasına ve her terminalden gövdeye **100 nF seramik kondansatör** lehimle. Kabloları kısa ve bükümlü tut; step ve limit kablolarından ayrı yönlendir ([§13 EMI](/bolumler/13-emi-limit-switch/), [§14 sürücü](/bolumler/14-spindle-mosfet-diyot/), [§15 sensörler](/bolumler/15-induktif-kapasitif-sensor/)).
+- Güç hattına sigorta koy. 10–15 A yalnızca örnektir; sigortayı motorun sürekli akımının üstünde, kalkış/sıkışma akımının ve kablonun taşıma sınırının altında olacak şekilde motor özelliklerine göre seç.
+- Motor gövdesi ısınabilir; sürekli ağır yükte çalıştırma ve kalın talaşta ilerlemeyi düşür.
+- Mil dönerken el, saç ve uzun kolu yaklaştırma; eldiveni mile yaklaştırma. Koruyucu gözlük kullan, tozu kontrol et ve E-Stop'u kolay erişilen yerde tut ([§22 E-Stop](/bolumler/22-fiziksel-acil-durdurma/), [§25 güvenlik](/bolumler/25-ek-guvenlik-atolye-notlari/)).
+:::
+
+## PWM motor sürücü bağlantısı
+
+Varsayılan GRBL v1.1h pin haritasında **D11, Z+ başlığı üzerindeki PWM çıkışıdır**. D11 yalnızca lojik sinyal verir; motor yükünü buradan besleme. Karttaki pinleri [§4 pin tablosu](/bolumler/04-cnc-shield-pinout-lojik-yapi/) ve [§20 firmware pin haritası](/bolumler/20-firmware-derleme-ayarlari/) ile karşılaştır. Shield klonunda farklılık varsa kendi kartının etiketi ve belgesi geçerlidir.
+
+<WiringDiagram />
+
+- **PWM:** D11 / Z+ → sürücü modülünün `PWM`, `SIG` veya `IN` girişi. Modülün 3,3–5 V giriş uyumluluğunu doğrula.
+- **GND:** Shield GND ↔ sürücü modülü GND ↔ motor güç kaynağı (−).
+- **Güç:** Güç kaynağı (+) → sigorta → modül `V+`; modülün motor çıkışı → RS-775. Modül terminallerinin adları ve akım yönü modele göre değişebilir; üretici şemasını izle.
+- **Yön:** Tek yönlü MOSFET modülünde D13 gerekmez. Yön kontrolü isteniyorsa H-köprülü sürücü ve uygun firmware yapılandırması gerekir; `USE_SPINDLE_DIR_AS_ENABLE_PIN` notunu [§20'de](/bolumler/20-firmware-derleme-ayarlari/) kontrol et.
+
+<h2 id="motor-grbl">GRBL ayarları — Motor modu</h2>
+
+```text
+$30=1000   ; S değeri maksimumu (M3 S1000 = %100 PWM)
+$31=0      ; S değeri minimumu
+$32=0      ; Motorlu kullanım
+```
+
+Motoru açmak için `M3 S500` (yaklaşık %50), kapatmak için `M5` gönder. Düşük devirde fırçalı motor kararsız dönebilir; `$31` değerini motorun stabil çalıştığı minimuma ayarla. Gönderici yazılımının S ölçeği ile `$30` değerini eşleştir ve ayarları `$$` ile doğrula ([§5 GRBL ayarları](/bolumler/05-grbl-yukleme-ve-ayarlar/)).
+
+## RS-775 mil ve sıkıştırma
+
+RS-775 için tipik etiket değerleri 12–24 V olabilir; yüksüz devir on binlerce rpm düzeyinde, ağır yük akımı ise birkaç amper olabilir. Bunlar **garanti edilen değerler değildir**. Motor milinin ucuna uygun 3,17 mm / ER11 mandren veya kelepçe gerekir. Mil kaçıklığı, rulman durumu ve dengesiz takım titreşim oluşturabilir. [§18 kazıma parametreleri](/bolumler/18-kazima-parametreleri/) ve [§19 PCB iş akışı](/bolumler/19-pcb-kazima-is-akisi/) ile devam et.
+
+## Motor kurulumu için parçalar
+
+Bu listenin **Motor** görünümü ortak CNC parçalarını da içerir. Adetler makineye göre değişebilir; fiyat eklenmemiştir.
+
+<PartsList mode="motor" />

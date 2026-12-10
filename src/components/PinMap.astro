@@ -1,0 +1,77 @@
+---
+interface Props {
+  mode: 'ortak' | 'motor';
+}
+
+const { mode } = Astro.props;
+---
+
+<section class="pin-map" data-pin-map data-pin-mode={mode} aria-labelledby="pin-map-title">
+  <p class="guide-micro-label">UNO'DAKİ KULLANIM</p>
+  <h2 id="pin-map-title">CNC Shield pin haritası</h2>
+  <p>Pin etiketine dokun, üzerine gel veya klavyeyle odaklan; görev ve uyarı yan kartta görünür.</p>
+  <div class="pin-map-layout">
+    <div class="pin-map-drawing">
+      <svg viewBox="0 0 400 510" role="group" aria-labelledby="pin-svg-title pin-svg-desc">
+        <title id="pin-svg-title">Arduino Uno ve CNC Shield üstten görünüm pin haritası</title>
+        <desc id="pin-svg-desc">GRBL pin gruplarını seçerek görevlerini ve bağlantı uyarılarını inceleyin.</desc>
+        <rect class="pin-board-outline" x="20" y="20" width="360" height="210" />
+        <text class="pin-board-label" x="200" y="48" text-anchor="middle">CNC SHIELD V3.0 · ÜSTTEN</text>
+        <rect class="pin-uno" x="43" y="72" width="124" height="125" />
+        <text class="pin-uno-label" x="105" y="126" text-anchor="middle">ARDUINO</text>
+        <text class="pin-uno-label" x="105" y="148" text-anchor="middle">UNO</text>
+        <rect class="pin-driver" x="191" y="78" width="70" height="64" />
+        <rect class="pin-driver" x="278" y="78" width="70" height="64" />
+        <rect class="pin-driver" x="191" y="157" width="70" height="50" />
+        <rect class="pin-driver" x="278" y="157" width="70" height="50" />
+        <text class="pin-driver-label" x="226" y="115" text-anchor="middle">X</text>
+        <text class="pin-driver-label" x="313" y="115" text-anchor="middle">Y</text>
+        <text class="pin-driver-label" x="226" y="190" text-anchor="middle">Z</text>
+        <text class="pin-driver-label" x="313" y="190" text-anchor="middle">A</text>
+        <g class:list={['pin-node', { 'is-relevant': mode !== 'ortak' }]} data-pin="D2–D4" data-modes="motor" tabindex="0" role="button" aria-label="D2–D4 STEP pinleri">
+          <rect x="20" y="250" width="174" height="42" />
+          <text x="107" y="276" text-anchor="middle">D2–D4 · STEP</text>
+        </g>
+        <g class:list={['pin-node', { 'is-relevant': mode !== 'ortak' }]} data-pin="D5–D7" data-modes="motor" tabindex="0" role="button" aria-label="D5–D7 DIR pinleri">
+          <rect x="206" y="250" width="174" height="42" />
+          <text x="293" y="276" text-anchor="middle">D5–D7 · DIR</text>
+        </g>
+        <g class:list={['pin-node', { 'is-relevant': mode !== 'ortak' }]} data-pin="D8" data-modes="motor" tabindex="0" role="button" aria-label="D8 EN enable pini">
+          <rect x="20" y="302" width="174" height="42" />
+          <text x="107" y="328" text-anchor="middle">D8 · EN</text>
+        </g>
+        <g class="pin-node" data-pin="D9–D10" data-modes="motor" tabindex="0" role="button" aria-label="D9 ve D10 limit pinleri">
+          <rect x="206" y="302" width="174" height="42" />
+          <text x="293" y="328" text-anchor="middle">D9–D10 · LIMIT</text>
+        </g>
+        <g class="pin-node is-selected is-relevant" data-pin="D11" data-modes="motor" tabindex="0" role="button" aria-label="D11 PWM ve Z artı başlığı">
+          <rect x="20" y="354" width="174" height="42" />
+          <text x="107" y="380" text-anchor="middle">D11 · PWM / Z+</text>
+        </g>
+        <g class="pin-node" data-pin="D12" data-modes="motor" tabindex="0" role="button" aria-label="D12 Z limit ve SpnEn pini">
+          <rect x="206" y="354" width="174" height="42" />
+          <text x="293" y="380" text-anchor="middle">D12 · Z LIMIT</text>
+        </g>
+        <g class:list={['pin-node', { 'is-relevant': mode === 'motor' }]} data-pin="D13" data-modes="motor" tabindex="0" role="button" aria-label="D13 spindle yön pini">
+          <rect x="20" y="406" width="174" height="42" />
+          <text x="107" y="432" text-anchor="middle">D13 · SPINDLE DIRECTION</text>
+        </g>
+        <g class="pin-node" data-pin="A0–A3" data-modes="motor" tabindex="0" role="button" aria-label="A0 reset, A1 hold, A2 cycle start, A3 coolant">
+          <rect x="206" y="406" width="174" height="42" />
+          <text x="293" y="432" text-anchor="middle">A0–A3 · CONTROL</text>
+        </g>
+        <g class="pin-node" data-pin="A5" data-modes="motor" tabindex="0" role="button" aria-label="A5 Z probe pini">
+          <rect x="20" y="458" width="174" height="42" />
+          <text x="107" y="484" text-anchor="middle">A5 · Z-PROBE</text>
+        </g>
+        <path class="pin-map-wire" d="M194 271H206M194 323H206M194 375H206M194 427H206" />
+      </svg>
+    </div>
+    <aside class="pin-detail" aria-live="polite" aria-atomic="true">
+      <p class="guide-micro-label">SEÇİLİ PIN</p>
+      <h3 data-pin-title>D11 · PWM / Z+</h3>
+      <p data-pin-description>D11, GRBL v1.1h varsayılan derlemesinde iş mili PWM çıkışıdır ve Shield üzerindeki Z+ başlığına denk gelir. Yükü bu sinyal pininden beslemeyin.</p>
+      <p class="pin-mode-note" data-pin-mode-note></p>
+    </aside>
+  </div>
+</section>

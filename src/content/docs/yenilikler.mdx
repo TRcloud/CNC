@@ -1,0 +1,39 @@
+---
+title: Yenilikler
+description: Motorlu CNC kurulumu, hareketli eğitim araçları ve kişisel Atölye defterindeki yenilikler.
+---
+
+import ReleaseHighlights from '../../components/ReleaseHighlights.astro';
+
+23 numaralı bölüm (lazer modülü) bu sürümde yok; numaralar orijinal rehberle uyumlu kalsın diye atlandı.
+
+## Son sürüm · Motorlu CNC
+
+- **Motorlu CNC kurulumu.** [Kurulum adımları](/baslangic/sihirbaz/) ortak donanımı, RS-775 şemasını, ilk çalıştırma kontrolünü ve kalibrasyonu tek sırada toplar. **Sinyal** düğmesi [motor şemasındaki](/baslangic/parcalar-motor/#schematic) PWM hattını hareketli olarak vurgular.
+- **Atlas üzerinde hareketi gör.** [Parça Atlası’nda](/egitim/parca-atlasi/) **Z taşıyıcısı** için dikey hareketi, **Tahrik** için vida boyunca doğrusal ilerleme yönünü aç. Gösterimler kavramsaldır.
+
+- **Çizimden takım yoluna.** [CAD/CAM uygulamasında](/bolumler/10-cad-cam-yazilimlari/#uygulama-çizimden-takım-yoluna) bir dikdörtgenin çizimden G koduna nasıl dönüştüğünü takip et. Örneği doğrudan önizlemede açıp ölçüyü değiştirerek takım yolunu karşılaştır.
+
+- **Eksen hareketlerini adım adım izle.** [Takım yolu önizlemesi](/egitim/takim-yolu/) aktif adımı vurgular. Kaydırıcıyı kullanarak eksenin hangi yönde kaç milimetre hareket ettiğini ve G0 ile G1 farkını gör.
+- **Uzun tabloları aç.** [GRBL alarm ve hata tablosunda](/bolumler/16-grbl-alarm-hata-durum-kodlari/) **Tüm tabloyu göster** düğmesine bastığında satırlar kısa bir geçişle belirir.
+
+## Rehber ve araç iyileştirmeleri
+
+- **GRBL kodlarında ara.** [Alarm ve hata tabloları](/bolumler/16-grbl-alarm-hata-durum-kodlari/) kod, anlam veya çözüm metnine göre filtrelenir; eşleşme yoksa sonuç bildirimi gösterilir.
+- **Hesaplamaları güvenle yap.** [Vref hesaplayıcısı](/bolumler/02-a4988-vref-akim-sinirlama/) güvenli başlangıç değerini ve kopyalama düğmelerini sunar. [Steps/mm hesaplayıcısı](/bolumler/05-grbl-yukleme-ve-ayarlar/) vidalı mil ve GT2 kayış değerlerini hesaplar; geçersiz girişleri bildirir.
+- **Klavye kısayollarını yönet.** [Atölye ayarlarından](/atolye/#/ayarlar) tek tuşlu j/k gezinme ve d tema kısayollarını kapatabilirsin. Ctrl+K ve `/` araması kullanılmaya devam eder.
+- **Kontrol listelerini ayrı takip et.** Birden fazla rehber listesi birbirinden bağımsız kaydedilir; mevcut ilk çalıştırma ilerlemesi korunur.
+- **Daha rahat oku.** Üst çubuk açık ve koyu temada opak kalır; sayfa düzeni farklı ekran genişliklerine uyum sağlar. Uzun ve geniş tablolar kaydırılabilir, filtrelenebilir ve klavyeyle kullanılabilir.
+- **Atölye ve yerel sunucuyu koru.** Atölye depolaması dolmaya yaklaşınca uyarı gösterilir. `baslat.bat` ve `durdur.bat` yalnızca bu projeye ait olduğu doğrulanan önizleme sürecini kullanır veya durdurur.
+
+## Araçları uygulamalı keşfet
+
+<ReleaseHighlights />
+
+## Kayıt ve çalışma kolaylıkları
+
+- **Kaldığın yerden devam et.** [Ana sayfada](/) ilk çalıştırma kontrol listesine işaret koyduktan sonra devam kartı seni kalan kontrollere veya kalibrasyon rehberine götürür.
+- **Parçaya özel not.** [Parça Atlası’nda](/egitim/parca-atlasi/) bir parça seçip **Bu parça için not yaz** bağlantısını aç. Atölye, başlığı parça adıyla doldurur ve taslağı genel günlük taslağından ayrı saklar.
+- **Sunuma hazır proje raporu.** [Rapor ekranı](/atolye/#/rapor) Atölye kayıtlarından A4 rapor hazırlar. Sunum öncesi kontrolde proje adı, danışman, ölçümler ve fotoğrafları gözden geçirebilirsin.
+- **Sekme çakışmasına karşı kurtarma kopyası.** İki sekmenin kayıtları çakışırsa bekleyen düzenleme ayrı saklanır. Kopyayı [Ayarlar ve yedekleme](/atolye/#/ayarlar) ekranından indirebilirsin.
+- [Hesaplama araçları](/atolye/#/araclar) steps/mm, kalibrasyon ve sürücü akım hesabını aynı yerde toplar. DRV8825 hesabı kartın Rsense değerini kullanır.

@@ -1,0 +1,19 @@
+---
+title: "CNC Kurulumunda Ortak Parçalar"
+description: Arduino Uno, CNC Shield, step motor sürücüleri, güç, limit switch ve E-Stop için ortak ve filtrelenebilir parça listesi.
+draft: false
+---
+
+import PartsList from '../../../components/PartsList.astro';
+
+Bu bileşenler motorlu CNC’nin temel donanımını oluşturur. Arduino Uno, CNC Shield ve sürücü kartlarının klonları farklılık gösterebilir; bağlantıyı kart üzerindeki etiket ve üretici belgesiyle doğrula.
+
+:::caution[Ortak güvenlik]
+RS-775 motorunun yük akımını Arduino pininden veya D11 PWM çıkışından geçirme. Uygun harici güç, sürücü ve sigorta kullan; GND/pin eşleşmesini bağlantı şemasına göre doğrula. E-Stop'u kolay erişilen yerde bulundur ([§22](/bolumler/22-fiziksel-acil-durdurma/)).
+:::
+
+## Ortak parça listesi
+
+**Motor** filtresi, iş miline özel parçaları ortak parçalarla birlikte gösterir. İşaretler tarayıcıda saklanır.
+
+<PartsList mode="ortak" />

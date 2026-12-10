@@ -1,0 +1,87 @@
+---
+import EditLink from 'virtual:starlight/components/EditLink';
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import Pagination from 'virtual:starlight/components/Pagination';
+import config from 'virtual:starlight/user-config';
+import { Icon } from '@astrojs/starlight/components';
+import ThemeToggle from './ThemeToggle.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="guide-page-footer">
+  <div class="guide-footer-meta">
+    <EditLink />
+    <LastUpdated />
+  </div>
+  <Pagination />
+
+  <section class="guide-site-footer" aria-label="Site alt bilgisi">
+    <div class="guide-footer-grid">
+      <details class="guide-footer-links" open>
+        <summary>Rehber</summary>
+        <nav aria-label="Rehber">
+          <a class="guide-footer-brand" href="/">CNC Rehberi</a>
+          <a href="/baslangic/sihirbaz/">Motorlu CNC kurulumu</a>
+          <a href="/atolye/#/ayarlar">Klavye kısayolları</a>
+        </nav>
+      </details>
+
+      <details class="guide-footer-links" open>
+        <summary>Hata / Sorun</summary>
+        <nav aria-label="Hata ve sorun giderme">
+          <a href="/bolumler/16-grbl-alarm-hata-durum-kodlari/">GRBL alarm kodları</a>
+          <a href="/bolumler/17-belirtiye-gore-sorun-giderme/">Sorun giderme</a>
+        </nav>
+      </details>
+
+      <details class="guide-footer-links" open>
+        <summary>Firmware</summary>
+        <nav aria-label="Firmware">
+          <a href="/bolumler/08-firmware-ekosistemi/">Firmware ekosistemi</a>
+          <a href="/bolumler/20-firmware-derleme-ayarlari/">Derleme ayarları</a>
+        </nav>
+      </details>
+
+      <details class="guide-footer-links" open>
+        <summary>Kaynaklar</summary>
+        <nav aria-label="Kaynaklar">
+          <a href="/bolumler/26-kaynaklar/">Kaynakça · §26</a>
+          <a href="/bolumler/19-pcb-kazima-is-akisi/">PCB iş akışı</a>
+        </nav>
+      </details>
+    </div>
+
+    <p class="guide-footer-note">
+      Kart klonları farklılık gösterebilir. Bağlantı ve değerleri kendi kartınızın
+      işaretleri ve üretici dokümanlarıyla doğrulayın.
+    </p>
+
+    <div class="guide-footer-bottom">
+      <span>CNC Rehberi · REV. A · {year}</span>
+      <ThemeToggle />
+      <a href="#_top">Başa dön ↑</a>
+    </div>
+  </section>
+
+  <script>
+    const footerSections = [...document.querySelectorAll<HTMLDetailsElement>('.guide-footer-links')];
+    const compactFooter = window.matchMedia('(max-width: 35rem)');
+    const syncFooterSections = () => {
+      footerSections.forEach((section) => {
+        section.open = !compactFooter.matches;
+      });
+    };
+
+    syncFooterSections();
+    compactFooter.addEventListener('change', syncFooterSections);
+  </script>
+
+  {
+    config.credits && (
+      <a class="guide-footer-credits" href="https://starlight.astro.build">
+        <Icon name="starlight" /> {Astro.locals.t('builtWithStarlight.label')}
+      </a>
+    )
+  }
+</footer>

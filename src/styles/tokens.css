@@ -1,0 +1,166 @@
+/*
+ * CNC Rehberi — tasarım dili "Atölye HMI"
+ * Makine kontrol paneli + teknik resim: grafit zemin, emniyet kehribarı vurgu,
+ * soğutma sıvısı turkuazı veri rengi, yoğunlaştırılmış Plex başlıklar, mono ölçü etiketleri.
+ */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-sans-condensed/500.css';
+@import '@fontsource/ibm-plex-sans-condensed/600.css';
+@import '@fontsource/ibm-plex-sans-condensed/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  color-scheme: light;
+
+  /* Tipografi */
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Arial Narrow', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Ölçek */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+
+  /* Açık tema — işlenmiş alüminyum */
+  --bg: #ECEAE4;
+  --bg-2: #E4E1D9;
+  --panel: #FAF9F6;
+  --panel-2: #F2F0EA;
+  --panel-3: #E8E5DD;
+  --line: #D3CEC3;
+  --line-strong: #ABA597;
+  --text: #15181B;
+  --muted: #50585F;
+  --faint: #6E767C;
+  --accent: #FFB224;
+  --accent-ink: #8F5300;
+  --on-accent: #1A1204;
+  --accent-soft: #FFE9BF;
+  --teal: #0B8174;
+  --teal-soft: #CDEDE7;
+  --blue: #1D66C9;
+  --blue-soft: #D8E6F9;
+  --red: #B8321F;
+  --red-soft: #F8DAD3;
+  --green: #1F7F46;
+  --green-soft: #D3EEDC;
+  --violet: #6A4FC9;
+  --grid: rgba(21, 24, 27, 0.055);
+  --shadow-1: 0 1px 0 rgba(21, 24, 27, 0.04), 0 1px 3px rgba(21, 24, 27, 0.06);
+  --shadow-2: 0 2px 4px rgba(21, 24, 27, 0.05), 0 12px 32px -12px rgba(21, 24, 27, 0.22);
+  --focus: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent);
+  --hazard: repeating-linear-gradient(-45deg, var(--accent) 0 10px, #1A1204 10px 20px);
+
+  /* Geriye dönük takma adlar (eski bileşen sınıfları için) */
+  --surface: var(--panel);
+  --surface2: var(--panel-2);
+  --border: var(--line-strong);
+  --accent-text: var(--accent-ink);
+  --warn-bg: var(--accent-soft);
+  --warn-text: #5A3300;
+  --guide-bg: var(--bg);
+  --guide-surface: var(--panel);
+  --guide-surface2: var(--panel-2);
+  --guide-text: var(--text);
+  --guide-muted: var(--muted);
+  --guide-orange: var(--accent);
+  --guide-orange-text: var(--accent-ink);
+  --guide-warning: var(--warn-text);
+  --guide-danger: var(--red);
+  --guide-border: var(--line-strong);
+  --guide-grid: var(--grid);
+  --guide-code: var(--font-mono);
+  --guide-body: var(--font-body);
+
+  /* Starlight eşlemesi */
+  --header-h: 60px;
+  --sl-nav-height: var(--header-h);
+  --sl-font: var(--font-body);
+  --sl-font-mono: var(--font-mono);
+  --sl-color-white: var(--text);
+  --sl-color-black: var(--bg);
+  --sl-color-gray-1: var(--text);
+  --sl-color-gray-2: var(--muted);
+  --sl-color-gray-3: var(--faint);
+  --sl-color-gray-4: var(--line-strong);
+  --sl-color-gray-5: var(--line);
+  --sl-color-gray-6: var(--panel-2);
+  --sl-color-gray-7: var(--panel);
+  --sl-color-accent-low: var(--accent-soft);
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--accent-ink);
+  --sl-color-text: var(--text);
+  --sl-color-text-accent: var(--accent-ink);
+  --sl-color-text-invert: var(--on-accent);
+  --sl-color-bg: var(--bg);
+  --sl-color-bg-nav: var(--panel);
+  --sl-color-bg-sidebar: var(--panel);
+  --sl-color-bg-inline-code: var(--panel-3);
+  --sl-color-bg-accent: var(--accent);
+  --sl-color-hairline-light: var(--line);
+  --sl-color-hairline: var(--line);
+  --sl-color-hairline-shade: var(--line-strong);
+  --sl-color-orange-low: var(--accent-soft);
+  --sl-color-orange: var(--accent);
+  --sl-color-orange-high: var(--warn-text);
+  --sl-color-red-low: var(--red-soft);
+  --sl-color-red: var(--red);
+  --sl-color-red-high: var(--red);
+  --sl-color-blue-low: var(--blue-soft);
+  --sl-color-blue: var(--blue);
+  --sl-color-blue-high: var(--blue);
+  --sl-color-green-low: var(--green-soft);
+  --sl-color-green: var(--green);
+  --sl-color-green-high: var(--green);
+  --sl-color-purple-low: var(--teal-soft);
+  --sl-color-purple: var(--teal);
+  --sl-color-purple-high: var(--teal);
+  --sl-content-width: 50rem;
+  --sl-sidebar-width: clamp(16rem, 17vw, 20rem);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /* Koyu tema — grafit kontrol paneli */
+  --bg: #0D1012;
+  --bg-2: #111518;
+  --panel: #161B1F;
+  --panel-2: #1C2227;
+  --panel-3: #232A30;
+  --line: #283037;
+  --line-strong: #3A444D;
+  --text: #E7EBEE;
+  --muted: #9AA6B0;
+  --faint: #6F7B85;
+  --accent: #FFB224;
+  --accent-ink: #FFC75E;
+  --on-accent: #1A1204;
+  --accent-soft: #33260C;
+  --teal: #34D3BE;
+  --teal-soft: #0F2E2A;
+  --blue: #74B6FF;
+  --blue-soft: #132336;
+  --red: #FF7B6B;
+  --red-soft: #351813;
+  --green: #63D98F;
+  --green-soft: #12291B;
+  --violet: #B7A2FF;
+  --grid: rgba(231, 235, 238, 0.035);
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.25), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --warn-text: #FFDDA0;
+  --sl-color-bg-nav: var(--panel);
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --sl-content-width: clamp(50rem, 62vw, 78rem);
+  }
+}

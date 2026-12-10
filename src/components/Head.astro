@@ -1,0 +1,32 @@
+---
+const { head } = Astro.locals.starlightRoute;
+---
+
+<script is:inline>
+  (function () {
+    var savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('starlight-theme');
+    } catch (error) {
+      /* depolama kapalı olabilir (gizli mod); sistem teması kullanılır */
+    }
+    document.documentElement.dataset.theme =
+      savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+  })();
+</script>
+
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#0D1012" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ECEAE4" media="(prefers-color-scheme: light)" />
+
+{head.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...attrs} set:html={content} />
+))}
+
+<script>
+  import '../scripts/guide/index.js';
+</script>

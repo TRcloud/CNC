@@ -1,0 +1,72 @@
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  aria-label="Koyu moda geç"
+  title="Koyu moda geç"
+  aria-pressed="false"
+>
+  <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+    <path
+      d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-width="1.8"
+    />
+  </svg>
+  <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="1.8"
+    />
+  </svg>
+</button>
+
+<script>
+  const storageKey = 'starlight-theme';
+  const themeButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')];
+  const root = document.documentElement;
+
+  function updateThemeButtons() {
+    const currentTheme = root.dataset.theme === 'light' ? 'light' : 'dark';
+    const nextThemeLabel = currentTheme === 'light' ? 'Koyu moda geç' : 'Açık moda geç';
+    themeButtons.forEach((button) => {
+      button.setAttribute('aria-label', nextThemeLabel);
+      button.title = nextThemeLabel;
+      button.setAttribute('aria-pressed', String(currentTheme === 'dark'));
+    });
+  }
+
+  themeButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = nextTheme;
+      try {
+        localStorage.setItem(storageKey, nextTheme);
+      } catch (error) {
+        console.error('Tema tercihi kaydedilemedi.', error);
+      }
+      updateThemeButtons();
+    });
+  });
+
+  const colorScheme = window.matchMedia('(prefers-color-scheme: light)');
+  colorScheme.addEventListener('change', (event) => {
+    let hasSavedTheme = false;
+    try {
+      hasSavedTheme = Boolean(localStorage.getItem(storageKey));
+    } catch {
+      hasSavedTheme = false;
+    }
+    if (!hasSavedTheme) {
+      root.dataset.theme = event.matches ? 'light' : 'dark';
+      updateThemeButtons();
+    }
+  });
+
+  updateThemeButtons();
+</script>

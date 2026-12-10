@@ -1,0 +1,91 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/workspace.css';
+---
+
+<!doctype html>
+<html lang="tr" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atölye · CNC Rehberi</title>
+    <meta name="description" content="CNC makinesi projesi için kişisel çalışma alanı: bütçe, envanter, mühendislik günlüğü, görevler, testler ve raporlar." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0D1012" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ECEAE4" media="(prefers-color-scheme: light)" />
+    <script is:inline>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('starlight-theme');
+        } catch (error) {
+          /* depolama kapalı */
+        }
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#ws-main">İçeriğe geç</a>
+    <div class="ws-shell">
+      <aside class="ws-side" aria-label="Atölye gezinmesi">
+        <div class="ws-brand">
+          <a href="#/panel" class="ws-logo" aria-label="Atölye paneli">
+            <span class="ws-logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="30" height="30"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--accent)"></rect><path d="M8 22V10h5l3 6 3-6h5v12" fill="none" stroke="#1A1204" stroke-width="2.4" stroke-linejoin="round"></path><circle cx="16" cy="24" r="1.8" fill="#1A1204"></circle></svg>
+            </span>
+            <span class="ws-logo-text"><strong>Atölye</strong><small>CNC proje defteri</small></span>
+          </a>
+        </div>
+        <button type="button" class="ws-search" data-open-palette>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span>Ara veya komut</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <nav class="ws-nav" data-nav></nav>
+        <div class="ws-side-foot">
+          <a class="ws-back" href="/">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"></path></svg>
+            Teknik rehbere dön
+          </a>
+          <a class="nav-link" href="/yenilikler/">Yenilikler</a>
+          <p class="ws-privacy">Veriler yalnızca bu tarayıcıda saklanır.</p>
+        </div>
+      </aside>
+      <div class="ws-scrim" data-nav-scrim></div>
+      <div class="ws-body">
+        <header class="ws-top">
+          <button type="button" class="icon-btn ws-menu" data-nav-toggle aria-label="Menüyü aç" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <p class="save-status" data-save-status data-tone="saved" role="status" aria-live="polite"><i aria-hidden="true"></i><span>Yükleniyor…</span></p>
+          <div class="ws-top-actions">
+            <a class="ws-guide-link" href="/" aria-label="Teknik kılavuza dön" title="Teknik kılavuza dön">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"></path></svg>
+              <span>Kılavuz</span>
+            </a>
+            <button type="button" class="icon-btn ws-top-search" data-open-palette aria-label="Ara">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            </button>
+            <button type="button" class="icon-btn" data-ws-theme aria-label="Temayı değiştir"></button>
+          </div>
+        </header>
+        <main id="ws-main" class="ws-main" data-main tabindex="-1">
+          <noscript><p class="pad">Atölye çalışma alanı JavaScript gerektirir.</p></noscript>
+          <div class="boot" aria-hidden="true"><span></span><span></span><span></span></div>
+        </main>
+      </div>
+    </div>
+    <div class="toasts" data-toasts aria-live="polite"></div>
+    <script>
+      import '../../workspace/main.js';
+    </script>
+  </body>
+</html>
